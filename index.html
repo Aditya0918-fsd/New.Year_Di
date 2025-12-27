@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Happy New Year Di...!!!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpg" href="Img/Di6.jpg">
+
+</head>
+<body>
+
+    <div id="cursor-heart">💛</div>
+    <canvas id="starfield"></canvas>
+    <div id="panda-rain-container"></div>
+
+   <audio id="bgMusic" loop preload="auto">
+        <source src="Img/audio.mp3" type="audio/mpeg">
+        <source src="Img/audio.ogg" type="audio/ogg">
+        <!-- Fallback hosted file (used only if local files not present) -->
+        <source src="Img/audio.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <button id="unmuteBtn" class="unmute" aria-hidden="true">🔊 Tap to enable sound</button>
+
+
+    <div class="slide active" id="slide1">
+        <div class="royal-card">
+            <div class="panda-sticker floating">
+                <img src="https://media.tenor.com/wJr9kQAbw7QAAAAi/pawsum-playpawsum.gif" alt="Panda GIF" style="width: 100px; height: auto;">
+            </div>
+            <h1 id="page1" class="cadmium-text">✴.·´¯`·.·★  🎀Happy New year Misha Di..🎀  ★·.·`¯´·.✴.</h1>
+            <h3 id="page01">A Royal Journey into 2026</h3>
+            <button class="gold-btn" onclick="startExperience()">Enter the Kingdom</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide2">
+        <div class="royal-card">
+            <img src="https://media.tenor.com/kFxWdKGFsJgAAAAi/bubu-dudu-sseeyall.gif" alt="Panda GIF" style="width: 100px; height: auto;">
+            <h1 id="page2" class="cadmium-text">Dear Didi</h1>
+            <h3 id="page02">"Happy New Year Di, I wish you will become success in your life and god will always keep you healthy and happy. I wish all yours dream comes true.
+                Always Stay Happy Stay Healthy Stay blassed become success.🤍"</h3>
+            <div class="panda-meme" id="page002">🐼 "I'm always here for you any time any where."</div>
+            <button class="gold-btn" onclick="nextSlide(3)">Open the Gallery →</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide3">
+        <img src="https://media.tenor.com/A96B1IPU6ssAAAAi/tkthao219-bubududu.gif" alt="Panda GIF" style="width: 100px; height: auto;">
+        <h2 class="cadmium-text" id="page3">Tap a Memory, Di..!!</h2>
+        <div class="gallery-container">
+            <div class="photo-frame" onclick="openWish(1)" style="--i:1">
+                <img src="Img/Di1.jpg">
+                <div class="tap-hint" style="color: #FFF600;">Click Me</div>
+            </div>
+            <div class="photo-frame" onclick="openWish(2)" style="--i:2">
+                <img src="Img/Di3.jpg">
+                <div class="tap-hint" style="color: #FFF600;">Click Me</div>
+            </div>
+            <div class="photo-frame" onclick="openWish(3)" style="--i:3">
+                <img src="Img/Di4.jpg">
+                <div class="tap-hint" style="color: #FFF600;">Click Me</div>
+            </div>
+            <div class="photo-frame" onclick="openWish(4)" style="--i:3">
+                <img src="Img/Di5.jpg">
+                <div class="tap-hint" style="color: #FFF600;">Click Me</div>
+            </div>
+        </div>
+        <button class="gold-btn" onclick="nextSlide(4)">The Final Wish →</button>
+    </div>
+
+    <div class="slide" id="slide4">
+        <div class="wish-box">
+            <img src="https://media.tenor.com/RGsJYjA5gOsAAAAi/peach-goma.gif" alt="Panda GIF" style="width: 100px; height: auto;">
+            <h1 class="year-bg" id="page4">2026</h1>
+            <h3 class="cadmium-text" id="page04">HAPPY NEW YEAR!</h2>
+            <p id="page004">One's again Happy New Year Di... I wish you Always Stay Happy Stay Healthy You Become Success in Your Life and make your parents Proud. And don't forgot that you have a Brother who is standing behind you and is always there for you, whether if you are right or wrong I an always there for you in any situation, I will be there for your help.</p>
+            <div class="panda-sticker">🐼✨</div>
+            <button class="gold-btn" onclick="nextSlide(5)">See Reality →</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide5">
+        <div class="meme-container">
+            <img id="Di2" src="Img/Di2.jpg" class="final-img">
+            <div class="crown-overlay">👑✨</div>
+            <div class="meme-tag" id="page5">I was looking for a diamond, but I found a whole treasure chest in you, Didi... </div>
+            <div class="meme-tag" id="page5">– Beautiful, Rare, and Priceless.✨</div>
+        </div>
+        <div class="panda-trigg er" onclick="oneRain();twoRain();threeRain();fourRain();fiveRain();sixRain()">
+            <button id="button">Click the button for a Surprise!</button>
+        </div>
+        <span id="name">
+            <button class="gold-btn" onclick="location.reload()">Replay Magic</button>
+        </span>
+        <span id="name">
+            <h4 id="developer">-by Aditya Saha</h4>
+        </span>
+    </div>
+
+    <div id="wish-overlay" class="overlay">
+        <span class="close-btn" onclick="closeWish()" style="color: #FFF600;">Close</span>
+        <div class="overlay-content">
+            <img id="overlay-img" src="" class="zoom-img">
+            <div class="wish-text-box">
+                <div class="title-row">
+                    <h3 id="wish-title" class="cadmium-text"></h3>
+                    <img id="panda-meme" src="" class="side-meme" alt="meme">
+                </div>
+                <p id="wish-desc"></p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+:root {
+    --royal-blue: #002366;
+    --cadmium-yellow: #FFF600;
+    --dark-navy: #000b1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; } /* Hide default cursor */
+
+body {
+    background-color: var(--dark-navy);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#page1{
+    font-size: 50px;
+}
+#page01{
+    font-size: 40px;
+}
+#page2{
+    font-size: 80px;
+}
+#page02{
+    font-size: 30px;
+}
+#page002{
+    font-size: 25px;
+}
+#page3{
+    font-size: 80px;
+}
+#page4{
+    font-size: 80px;
+}
+#page04{
+    font-size: 40px;
+}
+#page004{
+    font-size: 20px;
+}
+#page5{
+    font-size: 20px;
+}
+
+/* Custom Cursor & Sparkles */
+#cursor-heart {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+}
+
+.trail-sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--cadmium-yellow);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    animation: sparkleFade 0.8s forwards;
+}
+
+@keyframes sparkleFade {
+    to { opacity: 0; transform: translateY(20px) scale(0); }
+}
+
+#starfield { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+
+.slide.active { opacity: 1; visibility: visible; }
+
+.royal-card, .wish-box, .meme-container {
+    background: rgba(0, 35, 102, 0.5);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--cadmium-yellow);
+    padding: 2rem;
+    border-radius: 100px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 246, 0, 0.2);
+}
+
+
+.cadmium-text {
+    color: var(--cadmium-yellow);
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+}
+
+.gold-btn {
+    background: var(--cadmium-yellow);
+    color: var(--dark-navy);
+    border: none;
+    padding: 12px 45px;
+    font-weight: 700;
+    border-radius: 50px;
+    margin-top: 20px;
+}
+
+#button{
+    background-color: #ffc0cb; /* dark base for contrast */
+    color: #fd6c9e; /* neon teal */
+    border-radius: 12px;
+    padding: 12px 18px;
+    border: 1px solid #db3a5a;
+    box-shadow: 0 6px 18px #ffb7c5, 0 0 8px #ffb7c5;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.6);
+    animation: neonPulse 2.6s infinite;
+}
+
+@keyframes neonPulse {
+  0% { box-shadow: 0 6px 18px #ffb7c5, 0 0 8px #ffb7c5; transform: translateY(0); }
+  50% { box-shadow: 0 12px 28px #ffb7c5, 0 0 26px #ffb7c5; transform: translateY(-2px); }
+  100% { box-shadow: 0 6px 18px #ffb7c5, 0 0 8px #ffb7c5; transform: translateY(0); }
+}
+
+#button:hover, #button:focus {
+  box-shadow: 0 18px 40px rgba(0,255,194,0.28), 0 0 40px rgba(0,255,194,0.25);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+#Di2{
+    height: 521px;
+}
+
+
+.gallery-container { display: flex; gap: 15px; }
+.photo-frame { width: 300px; height: 320px; border: 3px solid var(--cadmium-yellow); transform: rotate(calc(var(--i) * 5deg - 10deg)); transition: 0.4s; }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+#panda-rain-container { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+.raining-panda { position: absolute; font-size: 2rem; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+.overlay { position: fixed; inset: 0; background: rgba(0, 11, 26, 0.95); z-index: 2000; display: none; justify-content: center; align-items: center; }
+.overlay-content { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.wish-text-box { display:flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.title-row { display: flex; align-items: center; gap: 12px; }
+.side-meme { width: 50px; height: auto; transform-origin: center center; animation: heartbeat 1s ease-in-out infinite; }
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.zoom-img { width: 420px; border: 4px solid white; border-radius: 15px; }
+
+/* Responsive: stack title and meme on narrow screens */
+@media (max-width: 520px) {
+  .title-row { flex-direction: column; }
+  .side-meme { width: 40px; }
+  .zoom-img { width: 90%; }
+}
+
+/* Unmute button (visible if autoplay is blocked) */
+.unmute {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  background: var(--cadmium-yellow);
+  border: none;
+  color: var(--dark-navy);
+  padding: 10px 18px;
+  border-radius: 24px;
+  font-weight: 700;
+  display: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+.unmute.show { display: inline-block; }
+
+#developer{
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 4000;
+    color: #00FFC2; /* neon teal */
+    background: rgba(6,10,15,0.9);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    letter-spacing: 0.4px;
+    font-size: 14px;
+    border: 1px solid rgba(0,255,194,0.12);
+    box-shadow: 0 6px 18px rgba(0,255,194,0.06);
+    text-shadow: 0 0 6px rgba(0,255,194,0.08);
+    pointer-events: none; /* prevents accidental interaction */
+}
+
+#developer::before{
+    content: "</>";
+    margin-right: 6px;
+    color: rgba(0,255,194,0.9);
+    font-weight: 900;
+    font-family: inherit;
+}
+
+/* Ensure wrapper remains unaffected */
+#name{
+    display: inline-block;
+}
+
+/* Small screens: adjust signature size/spacing */
+@media (max-width: 520px) {
+  #developer { right: 12px; bottom: 10px; font-size: 12px; padding: 4px 8px; }
+  #developer::before { display: none; }
+}
