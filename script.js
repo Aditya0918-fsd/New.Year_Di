@@ -17,9 +17,15 @@ document.addEventListener('mousemove', (e) => {
 // Starfield Background
 const canvas = document.getElementById('starfield');
 const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-let stars = Array.from({length: 100}, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 2, speed: Math.random() * 0.5 }));
+let stars = [];
+
+function initStars() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    // density based on area
+    const count = Math.max(80, Math.floor((canvas.width * canvas.height) / 8000));
+    stars = Array.from({length: count}, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 1.8 + 0.6, speed: Math.random() * 0.6 + 0.2 }));
+}
 
 function animateStars() {
     ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -30,7 +36,16 @@ function animateStars() {
     });
     requestAnimationFrame(animateStars);
 }
+
+initStars();
 animateStars();
+
+// Re-init stars on resize for responsive canvas
+let resizeTimer;
+window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { initStars(); }, 150);
+});
 
 // Attempt autoplay on page load (muted first to comply with browser policies) and provide an explicit unmute button if blocked.
 document.addEventListener('DOMContentLoaded', () => {
